@@ -5,11 +5,11 @@ def call(Map config = [:]){
         error "Sonarqube need project key and command to work!"
         }
         script{
-            def scannerHome= tool 'sonar-scanner' 
+            def scannerHome = tool 'sonar-scanner' 
             withSonarQubeEnv(credentialsId: 'SONAR-TOKEN', installationName: 'sonar-scanner') {    
             script{
                     sh """
-                    ${command}
+                        ${command}
                      """
                 }
             }

@@ -19,12 +19,17 @@ pipeline {
         // Scan Report .... 
         stage("Check Code Quality in Sonarqube "){
             steps{
-                def key = "reactjs-project"
-                sonarScan(
+                environment{
+                    scannerHome = tool 'sonar-scanner'
+                }
+                script{
+                    def key = "reactjs-project"
+                    sonarScanV2(
                     key: "$key",
                     command: "${scannerHome}/bin/sonar-scanner \
-                    -Dsonar.projectKey=${key} \"
+                    -Dsonar.projectKey=${key}"
                 )
+                }
             }
         }
         // QG quality for gate 
