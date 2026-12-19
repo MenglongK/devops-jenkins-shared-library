@@ -62,7 +62,7 @@ pipeline {
                 script{
                     def imageName = dockerBuild(
                         imageName: "${IMAGE_NAME}",
-                        dockerfile: "Dockerfile",
+                        dockerfile: "demo.Dockerfile",
                         template: "react.Dockerfile"
                     )
                 }
