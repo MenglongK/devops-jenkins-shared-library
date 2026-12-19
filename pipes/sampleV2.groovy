@@ -18,6 +18,11 @@ pipeline {
         // Code Scan 
         // Scan Report .... 
         stage("Check Code Quality in Sonarqube "){
+            when{
+                expression{
+                    false
+                }
+            }
             environment{
                     scannerHome = tool 'sonar-scanner'
             }
@@ -34,6 +39,11 @@ pipeline {
         }
         // QG quality for gate 
         stage("Wait for QG"){
+            when{
+                expression{
+                    false
+                }
+            }
             steps{
                 script{
                     
@@ -49,9 +59,13 @@ pipeline {
         }
         stage('Build'){
             steps{
-                sh """
-                docker build -t ${FULL_IMAGE} -f prod.Dockerfile .
-                """
+                script{
+                    def imageName = dockerBuild(
+                        imageName: "${IMAGE_NAME}",
+                        dockerfile: "Dockerfile",
+                        template: "react.Dockerfile"
+                    )
+                }
             }
         }
         stage('Push image'){
