@@ -18,17 +18,17 @@ pipeline {
         // Code Scan 
         // Scan Report .... 
         stage("Check Code Quality in Sonarqube "){
-            steps{
-                environment{
+            environment{
                     scannerHome = tool 'sonar-scanner'
-                }
+            }
+            steps{
                 script{
                     def key = "reactjs-project"
                     sonarScanV2(
                     key: "$key",
                     command: "${scannerHome}/bin/sonar-scanner \
-                    -Dsonar.projectKey=${key}"
-                )
+                    -Dsonar.projectKey=${key} "
+                    )
                 }
             }
         }
